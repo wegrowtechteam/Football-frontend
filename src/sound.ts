@@ -20,6 +20,10 @@ class SoundEngine {
     return this.ctx;
   }
 
+  public unlock() {
+    this.ensureCtx();
+  }
+
   public setMuted(m: boolean) {
     this.muted = m;
     if (this.crowdGain && this.ctx) {
@@ -134,45 +138,61 @@ class SoundEngine {
     if (!ctx) return;
     const now = ctx.currentTime;
 
-    // Swelling stadium crowd roar
-    const bufferSize = ctx.sampleRate * 2.2;
+    // Swelling stadium crowd roar & cheering
+    const bufferSize = ctx.sampleRate * 3.6;
     const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
     const data = buffer.getChannelData(0);
     for (let i = 0; i < bufferSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * 0.6;
+      data[i] = (Math.random() * 2 - 1) * 0.75;
     }
     const noise = ctx.createBufferSource();
     noise.buffer = buffer;
 
     const filter = ctx.createBiquadFilter();
     filter.type = 'bandpass';
-    filter.frequency.setValueAtTime(650, now);
-    filter.frequency.linearRampToValueAtTime(1100, now + 0.8);
+    filter.frequency.setValueAtTime(580, now);
+    filter.frequency.linearRampToValueAtTime(1250, now + 0.9);
+    filter.frequency.linearRampToValueAtTime(800, now + 3.2);
 
     const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0.01, now);
-    gain.gain.exponentialRampToValueAtTime(0.32, now + 0.25);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 2.1);
+    gain.gain.setValueAtTime(0.02, now);
+    gain.gain.exponentialRampToValueAtTime(0.75, now + 0.25);
+    gain.gain.exponentialRampToValueAtTime(0.45, now + 2.0);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 3.5);
 
     noise.connect(filter);
     filter.connect(gain);
     gain.connect(ctx.destination);
     noise.start(now);
-    noise.stop(now + 2.2);
+    noise.stop(now + 3.6);
 
-    // Victory chord
-    [261.6, 329.6, 392.0, 523.2].forEach((freq) => {
+    // Stadium horn + victory chord
+    [220, 277.2, 329.6, 440].forEach((freq) => {
       const osc = ctx.createOscillator();
       const g = ctx.createGain();
       osc.type = 'sawtooth';
       osc.frequency.value = freq;
-      g.gain.setValueAtTime(0.03, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+      g.gain.setValueAtTime(0.06, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
       osc.connect(g);
       g.connect(ctx.destination);
       osc.start(now);
-      osc.stop(now + 0.92);
+      osc.stop(now + 1.25);
     });
+
+    // Optional live announcer / crowd shout via Web Speech API
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance('Goal! What a strike!');
+        utter.rate = 1.15;
+        utter.pitch = 1.25;
+        utter.volume = 0.9;
+        window.speechSynthesis.speak(utter);
+      } catch {
+        // Ignore if speech synthesis is blocked
+      }
+    }
   }
 }
 

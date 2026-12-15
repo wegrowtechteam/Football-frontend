@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Globe, Play, Radio, Shield, Trophy, Tv, Zap } from 'lucide-react';
-import { api } from '../api';
+import { api, getMatchWsUrl } from '../api';
 import type { LeaderboardClub, MatchHistoryItem, MatchMode } from '../types';
 
 interface GlobalCommunityProps {
@@ -75,8 +75,7 @@ export const GlobalCommunity: React.FC<GlobalCommunityProps> = ({ clubName, onLa
       setWsConnected(false);
       return;
     }
-    const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
-    const ws = new WebSocket(`${proto}://${window.location.host}/ws/match/${roomId}`);
+    const ws = new WebSocket(getMatchWsUrl(roomId));
     ws.onopen = () => {
       setWsConnected(true);
       setChatLog((prev) => [...prev, `Connected to 1v1 Room "${roomId}"`]);

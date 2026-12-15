@@ -11,7 +11,19 @@ import type {
   TacticName,
 } from './types';
 
-const API_BASE = '/api';
+const rawApiUrl = (import.meta.env.VITE_API_URL as string | undefined)?.trim();
+const normalizedApiOrigin = rawApiUrl ? rawApiUrl.replace(/\/$/, '') : '';
+
+const API_BASE = normalizedApiOrigin ? `${normalizedApiOrigin}/api` : '/api';
+
+export function getMatchWsUrl(roomId: string): string {
+  if (normalizedApiOrigin) {
+    const wsOrigin = normalizedApiOrigin.replace(/^https:/i, 'wss:').replace(/^http:/i, 'ws:');
+    return `${wsOrigin}/ws/match/${roomId}`;
+  }
+  const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
+  return `${proto}://${window.location.host}/ws/match/${roomId}`;
+}
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
