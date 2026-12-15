@@ -33,7 +33,7 @@ export function App() {
     active: boolean;
     mode: MatchMode;
     opponentName: string;
-  }>({ active: false, mode: 'Quick Match', opponentName: 'Sivakasi Sparks FC' });
+  }>({ active: false, mode: 'Quick Match', opponentName: 'Vortex United FC' });
 
   const notify = useCallback((msg: string) => {
     setToast(msg);
@@ -105,7 +105,7 @@ export function App() {
           setMatchConfig({
             active: true,
             mode: 'Quick Match',
-            opponentName: 'Sivakasi Sparks FC',
+            opponentName: 'Vortex United FC',
           });
         }}
       />
@@ -174,7 +174,7 @@ export function App() {
                 setMatchConfig({
                   active: true,
                   mode: 'Quick Match',
-                  opponentName: 'Sivakasi Sparks FC',
+                  opponentName: 'Vortex United FC',
                 })
               }
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-lime-400 hover:from-emerald-300 hover:to-lime-300 text-slate-950 font-black cursor-pointer transition shadow-lg shadow-emerald-500/25"
@@ -222,7 +222,7 @@ export function App() {
               setMatchConfig({
                 active: true,
                 mode: 'Quick Match',
-                opponentName: 'Sivakasi Sparks FC',
+                opponentName: 'Vortex United FC',
               })
             }
             onNotify={notify}

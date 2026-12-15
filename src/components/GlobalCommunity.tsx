@@ -17,7 +17,7 @@ const MATCH_MODES: {
 }[] = [
   {
     mode: 'Quick Match',
-    opponent: 'Sivakasi Sparks FC',
+    opponent: 'Vortex United FC',
     desc: 'Casual 11v11 3D match to test tactics and earn matchday coins.',
     icon: Zap,
     badge: 'Casual',
