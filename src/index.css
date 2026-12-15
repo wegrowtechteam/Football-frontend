@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --fv-pitch-dark: #03120b;
+  --fv-pitch: #072215;
+  --fv-pitch-card: #092b1b;
+  --fv-emerald: #10b981;
+  --fv-lime: #84cc16;
+  --fv-gold: #f59e0b;
+  --fv-chalk: #f8fafc;
+}
+
+body {
+  margin: 0;
+  background-color: var(--fv-pitch-dark);
+  color: var(--fv-chalk);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Full-app Football Stadium & Floodlight Pitch Background */
+.fv-stadium-bg {
+  background-color: #03120b;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 15% 0%, rgba(16, 185, 129, 0.22), transparent 65%),
+    radial-gradient(ellipse 75% 45% at 85% 0%, rgba(250, 204, 21, 0.14), transparent 65%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(16, 185, 129, 0.03) 0px,
+      rgba(16, 185, 129, 0.03) 48px,
+      rgba(3, 18, 11, 0.04) 48px,
+      rgba(3, 18, 11, 0.04) 96px
+    ),
+    linear-gradient(180deg, rgba(3, 18, 11, 0.80) 0%, rgba(4, 24, 14, 0.90) 55%, rgba(2, 13, 8, 0.96) 100%),
+    url('/assets/stadium_hero.jpg');
+  background-size: cover, cover, auto, cover, cover;
+  background-position: center top, center top, center, center, center;
+  background-attachment: fixed;
+}
+
+/* Subtle tactical pitch markings overlay */
+.fv-pitch-lines {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' fill='none'%3E%3Cg stroke='rgba(255,255,255,0.045)' stroke-width='2'%3E%3Crect x='40' y='40' width='1120' height='720' rx='8'/%3E%3Cline x1='600' y1='40' x2='600' y2='760'/%3E%3Ccircle cx='600' cy='400' r='110'/%3E%3Ccircle cx='600' cy='400' r='5' fill='rgba(255,255,255,0.06)'/%3E%3Crect x='40' y='210' width='165' height='380'/%3E%3Crect x='40' y='300' width='65' height='200'/%3E%3Crect x='995' y='210' width='165' height='380'/%3E%3Crect x='1095' y='300' width='65' height='200'/%3E%3Cpath d='M205 330 A95 95 0 0 1 205 470'/%3E%3Cpath d='M995 330 A95 95 0 0 0 995 470'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Custom scrollbar for sleek football stadium dashboard */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(3, 18, 11, 0.65);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.55);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(52, 211, 153, 0.75);
+}
